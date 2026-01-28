@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLMS | My Leave Status</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #a6c1ee, #fbc2eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Page */
+.page {
+  width: 100%;
+  padding: 20px;
+}
+
+/* Glass Card */
+.glass-card {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Titles */
+.title {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+.subtext {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.6);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+thead {
+  background: rgba(255,255,255,0.9);
+}
+
+th, td {
+  padding: 14px 12px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+th {
+  font-weight: 700;
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+.empty-row td {
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* Status Pills */
+.status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Footer */
+.footer-row {
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #d4fc79, #96e6a1);
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  th, td {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+  <section class="glass-card">
+    <h2 class="title">My Leave Status</h2>
+    <p class="subtext">View all your leave requests</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Leave Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for leave in leaves %}
+          <tr>
+            <td>{{ leave.leave_type }}</td>
+            <td>{{ leave.start_date }}</td>
+            <td>{{ leave.end_date }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>
+              <span class="status {{ leave.status|lower }}">
+                {{ leave.status }}
+              </span>
+            </td>
+          </tr>
+          {% empty %}
+          <tr class="empty-row">
+            <td colspan="5">No Leave Applications Found</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-row">
+      <a class="btn" href="{% url 'staff_dashboard' %}">
+        ← Back To Dashboard
+      </a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
